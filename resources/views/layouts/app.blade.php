@@ -168,6 +168,10 @@
                     <span>Produk</span>
                 </a>
 
+                <div class="pt-3 pb-1 px-3 text-xs uppercase tracking-wider text-white/80 font-semibold">
+                    Laporan
+                </div>
+
                 <a href="{{ route('penjualan.index') }}"
                    class="flex items-center gap-3 px-3 py-2 rounded-lg
                           {{ request()->routeIs('penjualan.*') ? 'sidebar-active text-white font-semibold' : 'text-white' }}">
