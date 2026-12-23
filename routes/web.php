@@ -23,6 +23,8 @@ use App\Http\Controllers\KonversiController;
 use App\Http\Controllers\KonversiTanggalController;
 use App\Http\Controllers\AnalisisController;
 use App\Http\Controllers\AiAnalisisController;
+use App\Http\Controllers\GrafikAnalisisController;
+use App\Http\Controllers\LaporanController;
 
 /* ---------- Auth (guest) ---------- */
 Route::middleware('guest')->group(function () {
@@ -196,5 +198,21 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/analisis/export/pdf',   [AnalisisController::class, 'exportPdf'])->name('analisis.export.pdf');
 
         Route::post('/ai/analisis', [AiAnalisisController::class, 'analisis'])->name('ai.analisis');
+    });
+
+    Route::prefix('grafik-analisis')->name('grafik-analisis.')->group(function () {
+        Route::get('/{settingGrafik}',       [GrafikAnalisisController::class, 'show'])->name('show');
+        Route::post('/{settingGrafik}/save', [GrafikAnalisisController::class, 'save'])->name('save');
+        Route::post('/{settingGrafik}/ai',   [GrafikAnalisisController::class, 'generateAi'])->name('ai');
+    });
+
+    Route::prefix('laporan')->name('laporan.')->group(function () {
+        Route::get('/',              [LaporanController::class, 'index'])->name('index');
+        Route::post('/',             [LaporanController::class, 'store'])->name('store');
+        Route::get('/daftar',        [LaporanController::class, 'daftar'])->name('daftar');
+        Route::get('/{laporan}',     [LaporanController::class, 'show'])->name('show');
+        Route::get('/{laporan}/pdf', [LaporanController::class, 'exportPdf'])->name('pdf');
+        Route::post('/{laporan}/pdf',[LaporanController::class, 'exportPdfPost'])->name('pdf.post');  // ← TAMBAH
+        Route::delete('/{laporan}',  [LaporanController::class, 'destroy'])->name('destroy');
     });
 });

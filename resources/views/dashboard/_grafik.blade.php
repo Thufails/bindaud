@@ -1,5 +1,5 @@
 {{-- resources/views/dashboard/_grafik.blade.php --}}
-{{-- Variabel dari DashboardController: $settings (Collection SettingGrafik aktif) --}}
+{{-- Versi dashboard: HANYA grafik, tanpa textarea analisis --}}
 
 @if($settings->isEmpty())
     <div class="bg-white rounded shadow p-6 text-center text-gray-500 text-sm">
@@ -9,7 +9,6 @@
     <div id="grafikContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
         @foreach($settings as $s)
             <div class="bg-white rounded shadow p-4 relative">
-                {{-- HEADER CARD --}}
                 <div class="flex justify-between items-start mb-2 gap-2">
                     <div class="min-w-0 flex-1">
                         <h3 class="font-semibold text-sm text-gray-700 truncate" title="{{ $s->judul }}">
@@ -17,28 +16,18 @@
                         </h3>
                         <p class="text-[10px] text-gray-400 font-mono">{{ $s->kode }}</p>
                     </div>
-
-                    {{-- 🔽 TOMBOL AKSI: Edit + Perbesar --}}
                     <div class="flex gap-1 shrink-0">
-                        {{-- Tombol Edit --}}
                         <a href="{{ route('setting-grafik.edit', $s) }}"
                            class="text-xs px-2 py-1 rounded border border-amber-300 text-amber-600 hover:bg-amber-50"
-                           title="Edit setting grafik">
-                            ✎
-                        </a>
-
-                        {{-- Tombol Perbesar --}}
+                           title="Edit setting grafik">✎</a>
                         <button type="button"
                                 class="btn-expand text-xs px-2 py-1 rounded border border-indigo-300 text-indigo-600 hover:bg-indigo-50"
                                 title="Perbesar grafik"
                                 data-chart-id="chart-{{ $s->id }}"
-                                data-judul="{{ $s->judul }}">
-                            ⛶
-                        </button>
+                                data-judul="{{ $s->judul }}">⛶</button>
                     </div>
                 </div>
 
-                {{-- CANVAS — id unik per setting --}}
                 <div class="relative" style="height: 280px;">
                     <canvas id="chart-{{ $s->id }}"
                             data-setting-id="{{ $s->id }}"
@@ -48,16 +37,11 @@
                             data-periode="{{ $s->periode }}"></canvas>
                 </div>
 
-                <p class="text-[10px] text-gray-400 mt-1 preview-status-{{ $s->id }}">
-                    Memuat...
-                </p>
+                <p class="text-[10px] text-gray-400 mt-1 preview-status-{{ $s->id }}">Memuat...</p>
             </div>
         @endforeach
     </div>
 
-    {{-- ============================================================
-         SCRIPT RENDER CHART
-         ============================================================ --}}
     <script>
     (function () {
         function waitForChart(cb, tries = 0) {
@@ -84,12 +68,9 @@
             }
 
             function renderChart(canvas, data) {
-                const jenis = data.setting?.jenis_grafik
-                           || canvas.dataset.jenis
-                           || 'line';
+                const jenis = data.setting?.jenis_grafik || canvas.dataset.jenis || 'line';
                 const type  = mapChartType(jenis);
                 const isPie = (type === 'pie' || type === 'doughnut');
-
                 const labels   = data.labels   || [];
                 const datasets = data.datasets || [];
 
@@ -155,7 +136,6 @@
                 if (status) status.textContent = 'Memuat...';
 
                 const url = new URL(canvas.dataset.apiUrl, window.location.origin);
-
                 const fAwal  = document.querySelector('input[name="tanggal_awal"]');
                 const fAkhir = document.querySelector('input[name="tanggal_akhir"]');
                 if (fAwal?.value)  url.searchParams.set('tanggal_awal',  fAwal.value);

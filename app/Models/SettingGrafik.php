@@ -44,4 +44,9 @@ class SettingGrafik extends Model
     {
         return $query->orderBy('urutan')->orderBy('id');
     }
+
+    public function analisis()
+    {
+        return $this->hasMany(GrafikAnalisis::class, 'setting_grafik_id');
+    }
 }

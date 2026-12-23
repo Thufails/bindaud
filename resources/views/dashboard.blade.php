@@ -36,6 +36,18 @@
        class="px-3 py-2 rounded border text-sm hover:bg-gray-50">
         Bulan Ini
     </a>
+
+    {{-- TOMBOL BUAT LAPORAN — bawa filter aktif ke halaman laporan --}}
+    <a href="{{ route('laporan.index', [
+            'kd_entitas'    => $kdEntitas,
+            'tanggal_awal'  => $tanggalAwal,
+            'tanggal_akhir' => $tanggalAkhir,
+        ]) }}"
+       class="text-white px-4 py-2 rounded inline-flex items-center gap-1 whitespace-nowrap"
+       style="background-color: #4359e8;">
+        📄 Generate Laporan
+    </a>
+
 </form>
 
 <div class="mb-3 text-xs text-gray-600">
